@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This service is scoped as tightly as the AccessibilityService API allows:
+    - packageNames limits it to exactly Instagram and YouTube. It cannot see
+      or act on any other app, including banking apps, messaging apps, etc.
+    - eventTypes is limited to window/content changes needed to detect new
+      feed items; it does not request touch exploration or key events.
+    - No FLAG_REQUEST_TOUCH_EXPLORATION_MODE, no FLAG_REPORT_VIEW_IDS beyond
+      what's needed, no gesture capture flags.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="200"
+    android:packageNames="com.instagram.android,com.google.android.youtube"
+    android:settingsActivity="com.nishant.sieve.MainActivity" />

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Sieve</string>
+
+    <!-- Shown by Android Settings next to the accessibility toggle, and
+         inside our own onboarding screen before the user grants it.
+         Required by Play policy for non-assistive accessibility use; kept
+         here even though this build is sideloaded, because the user
+         deserves the same disclosure either way. -->
+    <string name="accessibility_service_description">
+        Sieve reads on-screen text and layout from the Instagram and
+        YouTube apps only, while they are open, to detect feed posts and
+        videos that match your filter settings (topics you are not
+        interested in, or patterns typical of scams and fake job/internship
+        offers). It draws a cover over matching items with a label
+        explaining why, which you can tap to reveal anyway. It does not
+        read any other app. Nothing it reads or decides is sent off this
+        device: there is no server, no analytics, and no network
+        permission in this app at all.
+    </string>
+</resources>

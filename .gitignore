@@ -1,0 +1,22 @@
+# Secrets - never committed, even though this project has none by design
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
+keystore.properties
+
+# Android / Gradle build output
+*.iml
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# IDE
+.idea/
+*.ipr
+*.iws
+.DS_Store

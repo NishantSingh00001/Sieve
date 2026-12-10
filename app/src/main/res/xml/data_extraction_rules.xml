@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- allowBackup is false and this is intentionally empty/restrictive:
+     nothing about interests, audit logs, or filter decisions should ever
+     leave the device via cloud backup either. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapability="true">
+        <exclude domain="root" />
+    </cloud-backup>
+</data-extraction-rules>
