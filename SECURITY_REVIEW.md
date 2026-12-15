@@ -93,3 +93,13 @@ code changes can resolve.
 - Any change to `AndroidManifest.xml` permissions: re-run this review.
 - Any change to what `AuditEntry`/`InterestProfile` stores: keep it to the
   minimum needed to explain a filter decision, not raw feed content.
+
+## Build and test tooling (added with the CI workflow)
+
+- `junit:junit:4.13.2` is a `testImplementation` dependency only. It is not
+  packaged into the APK and adds no runtime code or network path.
+- `.github/workflows/android.yml` has read-only `contents` permission, uses
+  the runner's preinstalled Android SDK, and needs no secrets. It builds an
+  unsigned debug APK only; no signing keys belong in this repo or in CI.
+- `testOptions.unitTests.isReturnDefaultValues = true` only affects the
+  local JVM test classpath, so tests can construct `FeedItem` objects.
