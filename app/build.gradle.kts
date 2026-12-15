@@ -40,6 +40,12 @@ android {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
 
+    testOptions {
+        // JVM unit tests construct FeedItem, which holds an android.graphics.Rect;
+        // the stub android.jar must not throw for that.
+        unitTests.isReturnDefaultValues = true
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -64,4 +70,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // Test-only: never ships in the APK.
+    testImplementation("junit:junit:4.13.2")
 }
