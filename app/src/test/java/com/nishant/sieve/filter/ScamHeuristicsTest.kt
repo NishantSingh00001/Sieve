@@ -66,4 +66,29 @@ class ScamHeuristicsTest {
         val v = ScamHeuristics.evaluate(item("hello there", listOf("ht!tp://%%")))
         assertFalse(v.shouldCover)
     }
+
+    @Test
+    fun telegramIncomeGroupIsCovered() {
+        assertTrue(ScamHeuristics.evaluate(item("Join our Telegram group for daily income tips")).shouldCover)
+    }
+
+    @Test
+    fun feeForOfferLetterIsCovered() {
+        assertTrue(ScamHeuristics.evaluate(item("Pay a small fee to confirm your internship offer letter")).shouldCover)
+    }
+
+    @Test
+    fun likeVideosTaskScamIsCovered() {
+        assertTrue(ScamHeuristics.evaluate(item("Like videos and earn money daily")).shouldCover)
+    }
+
+    @Test
+    fun earnedInOrdinaryProseIsNotCovered() {
+        assertFalse(ScamHeuristics.evaluate(item("I like videos about chess and earned a medal")).shouldCover)
+    }
+
+    @Test
+    fun ordinaryClubInviteIsNotCovered() {
+        assertFalse(ScamHeuristics.evaluate(item("Join our chess club meetup this Sunday")).shouldCover)
+    }
 }
