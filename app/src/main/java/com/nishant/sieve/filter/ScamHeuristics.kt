@@ -27,7 +27,11 @@ object ScamHeuristics {
         Regex("""registration\s+fee|security\s+deposit.{0,20}(job|internship|training)""", RegexOption.IGNORE_CASE),
         Regex("""limited\s+seats.{0,30}(internship|course|batch)""", RegexOption.IGNORE_CASE),
         Regex("""guaranteed\s+(job|placement|selection)""", RegexOption.IGNORE_CASE),
-        Regex("""certificate\s+\+\s+stipend|stipend\s+up\s*to""", RegexOption.IGNORE_CASE)
+        Regex("""certificate\s+\+\s+stipend|stipend\s+up\s*to""", RegexOption.IGNORE_CASE),
+        Regex("""join\s+(our\s+)?(telegram|whatsapp)\s+(group|channel)""", RegexOption.IGNORE_CASE),
+        Regex("""pay\s+(a\s+)?(small\s+)?(fee|amount).{0,30}(job|internship|offer\s+letter)""", RegexOption.IGNORE_CASE),
+        Regex("""offer\s+letter.{0,30}(fee|payment)""", RegexOption.IGNORE_CASE),
+        Regex("""(like|rate|review)\s+(youtube\s+)?(videos?|products?).{0,30}(earn|paid|income)\b""", RegexOption.IGNORE_CASE)
     )
 
     // --- Urgency / pressure language (common to most scam categories) -----
