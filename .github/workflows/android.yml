@@ -25,3 +25,9 @@ jobs:
           gradle-version: "8.9"
       - name: Unit tests and debug build
         run: gradle testDebugUnitTest assembleDebug --no-daemon
+      - name: Upload debug APK (unsigned, for sideloading)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sieve-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
