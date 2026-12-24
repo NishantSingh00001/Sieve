@@ -75,12 +75,15 @@ After that, open the repo root in Android Studio, let it sync, and
 build/run the `app` module as normal. No signing config or secrets are
 needed for a debug build; see `SECURITY_REVIEW.md` before adding any.
 
-**This project has not been compiled or run yet.** It was written in a
-sandboxed environment with no network access to the Android Gradle Plugin
-or Maven Central, so none of the code here has gone through a real
-build/compile check. Treat the first `./gradlew assembleDebug` (or
-Android Studio sync) as the real first test of whether this compiles —
-expect to fix build errors on that first run.
+**Build status:** CI (`.github/workflows/android.yml`) compiles the app,
+runs the JVM unit tests for the scam and relevance filters, and builds a
+debug APK on every push and PR, so the code does compile. It has still not
+been run on a phone: `FeedItemExtractor` is uncalibrated against the real
+Instagram/YouTube view hierarchies (see above), so treat on-device behavior
+as untested until that calibration is done.
+
+Run the tests locally with `gradle testDebugUnitTest`. The CI workflow uses
+Gradle 8.9 directly because the wrapper jar is not committed.
 
 ## Project docs
 

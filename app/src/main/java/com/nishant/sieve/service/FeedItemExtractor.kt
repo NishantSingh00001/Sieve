@@ -70,20 +70,37 @@ object FeedItemExtractor {
 
         if (found.isNotEmpty()) return found
 
-        // Fallback (no calibrated hints yet): treat each direct child of the
-        // first scrollable node as one item. Crude, but gives the pipeline
-        // something to score end-to-end before per-app IDs are filled in.
-        val scrollable = findFirstScrollable(root) ?: return emptyList()
-        return (0 until scrollable.childCount).mapNotNull { scrollable.getChild(it) }
+        // Fallback (no calibrated hints yet): treat each visible direct child
+        // of the main feed list as one item. The main list is the scrollable
+        // node with the largest on-screen area, so a small horizontal strip
+        // (YouTube's filter chips, Instagram's stories tray) is not mistaken
+        // for the feed. Crude, but it lets the pipeline run end to end until
+        // per-app IDs are calibrated on a real device.
+        val scrollable = findMainScrollable(root) ?: return emptyList()
+        return (0 until scrollable.childCount)
+            .mapNotNull { scrollable.getChild(it) }
+            .filter { it.isVisibleToUser }
     }
 
-    private fun findFirstScrollable(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-        if (node == null) return null
-        if (node.isScrollable) return node
-        for (i in 0 until node.childCount) {
-            findFirstScrollable(node.getChild(i))?.let { return it }
+    private fun findMainScrollable(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        var best: AccessibilityNodeInfo? = null
+        var bestArea = 0L
+        val rect = Rect()
+
+        fun walk(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isScrollable) {
+                node.getBoundsInScreen(rect)
+                val area = rect.width().toLong() * rect.height().toLong()
+                if (area > bestArea) {
+                    best = node
+                    bestArea = area
+                }
+            }
+            for (i in 0 until node.childCount) walk(node.getChild(i))
         }
-        return null
+        walk(root)
+        return best
     }
 
     private fun buildFeedItem(node: AccessibilityNodeInfo, source: SourceApp): FeedItem? {
